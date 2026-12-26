@@ -12,3 +12,16 @@ payload = '''utilitools.files.color_preview.colorPreview.window(window_flag, inp
 position = "before"
 target = "states/Editor.lua"
 times = 1
+
+# The funny ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''function basestate.load(name)'''
+payload = '''
+	if name == "Mods" then
+		rawset(mods.color_preview, "icon", love.graphics.newImage(mods.color_preview.path .. "/the_funny/" .. tostring(mods.overdetailed_events_golden and mods.overdetailed_events_golden.enabled or false) .. ".png"))
+	end'''
+position = "after"
+target = "lib/basestate.lua"
+times = 1
