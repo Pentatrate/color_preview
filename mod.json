@@ -1,7 +1,7 @@
 {
 	"id": "color_preview",
 	"name": "Color Preview",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"author": "Pentatrate",
 	"description": "Previews current editor color channel and color ease values.",
 	"config": {},

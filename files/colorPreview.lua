@@ -17,7 +17,7 @@ function colorPreview.colorButton(i, infos, infoKeys)
 		imgui.ImGuiColorEditFlags_NoAlpha,
 		imgui.ImVec2_Float(size, size)
 	)
-	if imgui.IsItemClicked(0) then utilitools.files.ease_list.easing.select("setColor", i) end
+	if imgui.IsItemClicked(0) then easing.select("setColor", i) end
 	if imgui.IsItemClicked(1) then utilitools.string.toClipboard(("%02X%02X%02X"):format(col.r, col.g, col.b)) end
 	if imgui.IsItemClicked(2) then cs.placeEvent = "event_placing_event;setColor;color," .. i .. ",number;r," .. col.r .. ",number;g," .. col.g .. ",number;b," .. col.b .. ",number" end
 
