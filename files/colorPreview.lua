@@ -1,9 +1,15 @@
 local colorPreview = {}
 
-function colorPreview.colorButton(i, infos, infoKeys)
+function colorPreview.colorButton(i, infos, infoKeys, totalInfo, totalInfoKeys)
 	local easing = utilitools.files.ease_list.easing
-	local col, colC = easing.getEase("setColor", i, cs.editorBeat, nil, nil)
+	local col, colC = easing.getEase("setColor", i, cs.editorBeat)
 	if not col then return end
+
+	col = helpers.copy(col)
+
+	if totalInfoKeys[-1].inverted then
+		col.r, col.g, col.b = 255 - col.r, 255 - col.g, 255 - col.b
+	end
 
 	local buttonPos = imgui.GetCursorScreenPos()
 	local size = mod.config.buttonSize
@@ -82,6 +88,8 @@ function colorPreview.imgui()
 		end
 	end
 
+	local inverted = easing.getEase("ease", "vfx.invertColors", beat).value
+	if inverted then addInfo(-1, "Inverted", "inverted") end
 	if easing.getEase("ease", "vfx.hom", beat).value then
 		addInfo(-1, "HoM enabled", "hom")
 	else
@@ -103,7 +111,7 @@ function colorPreview.imgui()
 	if songName then addInfo(-1, "Song Name (" .. songName .. ")", "songName") end
 	addInfo(easing.getEase("ease", "vfx.darkness.color", beat).value, "Darkness", "darkness")
 
-	for i = 0, 7 do colorPreview.colorButton(i, infos[i], infoKeys[i]) end
+	for i = 0, 7 do colorPreview.colorButton(i, infos[i], infoKeys[i], infos, infoKeys) end
 
 	if infos[-1] then
 		imgui.SameLine()
