@@ -1,0 +1,14 @@
+[manifest]
+dump_lua = true
+priority = 0
+version = "1.0.0"
+
+# Menu in editor ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''if self.goToBeatDialogue then'''
+payload = '''utilitools.files.color_preview.colorPreview.window(window_flag, inputFlag)'''
+position = "before"
+target = "states/Editor.lua"
+times = 1

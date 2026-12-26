@@ -1,0 +1,13 @@
+{
+	"id": "color_preview",
+	"name": "Color Preview",
+	"version": "1.0.0",
+	"author": "Pentatrate",
+	"description": "Previews current editor color channel and color ease values.",
+	"config": {},
+	"depends": {
+		"utilitools": ">=1.3.28",
+		"ease_list": ">=1.0.1"
+	},
+	"conflicts": {}
+}
